@@ -1,0 +1,308 @@
+import React from 'react';
+import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer } from 'recharts';
+import { CheckCircle2, FileText, Download, ShieldCheck, Bug, Activity, Leaf } from 'lucide-react';
+
+const COLORS = ['#10B981', '#64748B', '#F59E0B'];
+
+const pieData = [
+  { name: 'Apto Orgánico', value: 320073298.88, fill: '#10B981' },
+  { name: 'Convencional', value: 1566451722.51, fill: '#64748B' },
+  { name: 'No Fitosanitario', value: 272850544.09, fill: '#F59E0B' },
+];
+
+const barData = [
+  {
+    name: 'Evaluación de Umbrales B Lab',
+    Umbral_Minimo: 118804094.45,
+    Bloque_Apto_Organico: 295022267.30,
+  },
+];
+
+const evidenceData = [
+  {
+    title: 'Resoluciones SENASA',
+    icon: <ShieldCheck className="w-6 h-6 text-green-600" />,
+    description: 'Insumos respaldados por el listado oficial de SENASA para producción orgánica (Marzo 2026).',
+    examples: 'Línea Stoller, BACTHUR, Azufres, Cobres.'
+  },
+  {
+    title: 'Registro ENAV',
+    icon: <FileText className="w-6 h-6 text-blue-600" />,
+    description: 'Productos verificados en el Listado Fitosanitario Orgánico 2023-24 de ENAV para uva.',
+    examples: 'Guanos, Hampi, Biofertilizantes.'
+  },
+  {
+    title: 'Monitoreo y Captura',
+    icon: <Bug className="w-6 h-6 text-orange-600" />,
+    description: 'Tecnologías de captura masiva y monitoreo compatibles con Manejo Integrado de Plagas (MIP).',
+    examples: 'Trampas, cebos, feromonas, RAK.'
+  },
+  {
+    title: 'Bioinsumos y Tecnologías',
+    icon: <Activity className="w-6 h-6 text-purple-600" />,
+    description: 'Productos de bajo impacto respaldados por fichas técnicas y marbetes oficiales.',
+    examples: 'EQUI BOOST, SEI BOOST BTT, TIMOREX GOLD.'
+  }
+];
+
+const PrintButton = () => (
+  <button 
+    onClick={() => window.print()}
+    className="fixed bottom-8 right-8 bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-lg transition-all duration-300 flex items-center justify-center print:hidden z-50 group"
+    title="Imprimir / Exportar a PDF"
+  >
+    <Download className="w-6 h-6" />
+    <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 ease-in-out ml-0 group-hover:ml-2 whitespace-nowrap">
+      Exportar PDF
+    </span>
+  </button>
+);
+
+export default function App() {
+  return (
+    <div className="bg-gray-50 min-h-screen font-sans text-gray-800 p-4 sm:p-8 print:p-0">
+      <PrintButton />
+
+      {/* --- PAGE 1: RESUMEN EJECUTIVO --- */}
+      <div className="max-w-5xl mx-auto bg-white shadow-xl rounded-xl overflow-hidden mb-8 print:shadow-none print:mb-0 print:break-after-page print:min-h-screen flex flex-col justify-center p-8 border border-gray-100">
+        
+        <header className="border-b border-gray-200 pb-6 mb-8">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Agroconsulta SRL</h1>
+              <p className="text-lg text-gray-500 mt-1">Revisión de Elegibilidad B Lab / Sistema B</p>
+            </div>
+            <div className="bg-green-100 text-green-800 p-3 rounded-lg flex items-center gap-2">
+              <Leaf className="w-6 h-6" />
+              <span className="font-semibold">Reporte Ejecutivo 2026</span>
+            </div>
+          </div>
+        </header>
+
+        <section className="mb-10">
+          <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-blue-600" />
+            Contexto de la Revisión
+          </h2>
+          <p className="text-gray-600 leading-relaxed text-justify mb-4">
+            Agroconsulta SRL es una empresa familiar de San Juan, Argentina, con más de 30 años de trayectoria. En el marco de la certificación B, se audita su matriz de comercialización de insumos agropecuarios para asegurar el cumplimiento del umbral mínimo de elegibilidad (5%) en productos aptos para agricultura orgánica o de menor impacto.
+          </p>
+          <p className="text-gray-600 leading-relaxed text-justify">
+            Este reporte sintetiza la reclasificación del portafolio, utilizando como base el libro de ventas 2025, respaldado por certificaciones oficiales (SENASA, ENAV) y fichas técnicas. Se evidencia que la empresa mantiene una matriz híbrida, pero posee un bloque sólido y documentado que supera los requerimientos de B Lab.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+            <Activity className="w-5 h-5 text-blue-600" />
+            Métricas Financieras Clave (2025)
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-blue-50 border border-blue-100 p-6 rounded-xl">
+              <p className="text-sm text-blue-600 font-semibold mb-1 uppercase tracking-wider">Libro de Ventas Operativo</p>
+              <p className="text-3xl font-bold text-blue-900">$2.159.375.565,48</p>
+            </div>
+            <div className="bg-indigo-50 border border-indigo-100 p-6 rounded-xl">
+              <p className="text-sm text-indigo-600 font-semibold mb-1 uppercase tracking-wider">Balance Actualizado</p>
+              <p className="text-3xl font-bold text-indigo-900">$2.376.081.888,96</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+             <div className="bg-green-50 border border-green-100 p-5 rounded-lg text-center">
+              <p className="text-xs text-green-600 font-bold uppercase tracking-wider">Apto Orgánico (General)</p>
+              <p className="text-2xl font-bold text-green-700 mt-2">14,82%</p>
+            </div>
+             <div className="bg-emerald-50 border border-emerald-100 p-5 rounded-lg text-center shadow-inner relative overflow-hidden">
+               <div className="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
+              <p className="text-xs text-emerald-700 font-bold uppercase tracking-wider">Apto Orgánico (Computable B Lab)</p>
+              <p className="text-3xl font-black text-emerald-800 mt-2">12,42%</p>
+              <p className="text-xs text-emerald-600 mt-1">$295.022.267,30</p>
+            </div>
+             <div className="bg-orange-50 border border-orange-100 p-5 rounded-lg text-center">
+              <p className="text-xs text-orange-600 font-bold uppercase tracking-wider">Umbral Requerido B Lab</p>
+              <p className="text-2xl font-bold text-orange-700 mt-2">5,00%</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      {/* --- PAGE 2: MATRIZ DE VENTAS --- */}
+      <div className="max-w-5xl mx-auto bg-white shadow-xl rounded-xl overflow-hidden mb-8 print:shadow-none print:mb-0 print:break-after-page print:min-h-screen flex flex-col justify-center p-8 border border-gray-100">
+        
+        <header className="border-b border-gray-200 pb-4 mb-8">
+          <h2 className="text-2xl font-bold text-gray-900">Matriz de Comercialización</h2>
+          <p className="text-gray-500 mt-1">Distribución sobre el Libro de Ventas 2025</p>
+        </header>
+
+        <div className="flex flex-col lg:flex-row items-center gap-12">
+          
+          <div className="w-full lg:w-1/2 h-[400px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={pieData}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={90}
+                  outerRadius={140}
+                  paddingAngle={5}
+                  dataKey="value"
+                >
+                  {pieData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.fill} />
+                  ))}
+                </Pie>
+                <RechartsTooltip 
+                  formatter={(value) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(value)}
+                />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+
+          <div className="w-full lg:w-1/2 space-y-6">
+            
+            <div className="border-l-4 border-emerald-500 pl-4">
+              <div className="flex items-center justify-between mb-1">
+                <h3 className="text-lg font-bold text-gray-800">Apto para Agricultura Orgánica</h3>
+                <span className="text-lg font-bold text-emerald-600">14,82%</span>
+              </div>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                Insumos, biofertilizantes, trampas y tecnologías de bajo impacto documentados con certificaciones SENASA, ENAV o fichas técnicas compatibles con manejo orgánico.
+              </p>
+              <p className="text-sm font-semibold text-gray-500 mt-1">$320.073.298,88</p>
+            </div>
+
+            <div className="border-l-4 border-slate-500 pl-4">
+              <div className="flex items-center justify-between mb-1">
+                <h3 className="text-lg font-bold text-gray-800">Convencional</h3>
+                <span className="text-lg font-bold text-slate-600">72,54%</span>
+              </div>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                Fertilizantes y fitosanitarios de síntesis química tradicional utilizados en la agricultura convencional de la región.
+              </p>
+              <p className="text-sm font-semibold text-gray-500 mt-1">$1.566.451.722,51</p>
+            </div>
+
+            <div className="border-l-4 border-amber-500 pl-4">
+               <div className="flex items-center justify-between mb-1">
+                <h3 className="text-lg font-bold text-gray-800">No Fitosanitario / Otros</h3>
+                <span className="text-lg font-bold text-amber-600">12,64%</span>
+              </div>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                Ferretería, herramientas, indumentaria, semillas, repuestos y servicios técnicos. No entran en la evaluación de riesgo de la industria química.
+              </p>
+              <p className="text-sm font-semibold text-gray-500 mt-1">$272.850.544,09</p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      {/* --- PAGE 3: EVIDENCIA DOCUMENTAL --- */}
+      <div className="max-w-5xl mx-auto bg-white shadow-xl rounded-xl overflow-hidden mb-8 print:shadow-none print:mb-0 print:break-after-page print:min-h-screen flex flex-col justify-center p-8 border border-gray-100">
+        
+        <header className="border-b border-gray-200 pb-4 mb-8">
+          <h2 className="text-2xl font-bold text-gray-900">Evidencia Documental</h2>
+          <p className="text-gray-500 mt-1">Respaldo de la categorización "Apto Orgánico"</p>
+        </header>
+
+        <p className="text-gray-600 mb-8 text-justify">
+          La clasificación de productos de menor impacto y aptos para manejo orgánico no es declarativa. Se sustenta en fuentes oficiales y técnicas que validan el uso de estos insumos en esquemas de producción sostenible y certificable.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {evidenceData.map((item, index) => (
+            <div key={index} className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="bg-gray-50 p-3 rounded-full border border-gray-100">
+                  {item.icon}
+                </div>
+                <h3 className="text-lg font-bold text-gray-800">{item.title}</h3>
+              </div>
+              <p className="text-sm text-gray-600 mb-4">{item.description}</p>
+              <div className="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Ejemplos Comerciales</p>
+                <p className="text-sm text-gray-800 font-medium">{item.examples}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 bg-blue-50 border border-blue-100 p-4 rounded-lg">
+           <p className="text-xs text-blue-800 text-center">
+             <strong>Fuentes Consultadas:</strong> Listado Oficial de Insumos para Producción Orgánica SENASA (18/03/2026) | Listado Fitosanitario Orgánico ENAV S.A. (2023-24) | Matriz Interna Agroconsulta SRL.
+           </p>
+        </div>
+
+      </div>
+
+      {/* --- PAGE 4: CONCLUSIÓN PARA B LAB --- */}
+      <div className="max-w-5xl mx-auto bg-white shadow-xl rounded-xl overflow-hidden print:shadow-none print:mb-0 print:min-h-screen flex flex-col justify-center p-8 border border-gray-100">
+        
+        <header className="border-b border-gray-200 pb-4 mb-8">
+          <h2 className="text-2xl font-bold text-gray-900">Conclusión de Elegibilidad B Lab</h2>
+          <p className="text-gray-500 mt-1">Cumplimiento del Umbral del 5% sobre Balance Actualizado</p>
+        </header>
+
+        <div className="mb-10">
+          <p className="text-gray-700 text-lg leading-relaxed text-center mb-8 max-w-3xl mx-auto">
+             El análisis del portafolio demuestra que el bloque de productos aptos para uso en agricultura orgánica y de menor impacto <strong>supera ampliamente el umbral mínimo del 5%</strong> requerido por B Lab para empresas que comercializan insumos agropecuarios.
+          </p>
+
+          <div className="h-[300px] w-full max-w-4xl mx-auto">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={barData}
+                layout="vertical"
+                margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                <XAxis 
+                  type="number" 
+                  tickFormatter={(value) => `$${(value / 1000000).toFixed(0)}M`}
+                />
+                <YAxis dataKey="name" type="category" hide />
+                <RechartsTooltip 
+                   formatter={(value) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(value)}
+                />
+                <Legend />
+                <Bar 
+                  dataKey="Umbral_Minimo" 
+                  name="Umbral Mínimo Requerido (5%)" 
+                  fill="#F87171" 
+                  radius={[0, 4, 4, 0]} 
+                  barSize={40}
+                />
+                <Bar 
+                  dataKey="Bloque_Apto_Organico" 
+                  name="Bloque Apto Orgánico Computable (12.42%)" 
+                  fill="#10B981" 
+                  radius={[0, 4, 4, 0]}
+                  barSize={40} 
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        <div className="bg-gray-800 text-white p-8 rounded-xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-8 opacity-10">
+            <ShieldCheck className="w-32 h-32" />
+          </div>
+          <h3 className="text-xl font-bold mb-4 relative z-10">Dictamen Ejecutivo</h3>
+          <p className="text-gray-300 leading-relaxed relative z-10 text-justify">
+            Agroconsulta SRL no declara que la totalidad de su portafolio sea orgánico, reconociendo su matriz comercial híbrida orientada al mercado actual. Sin embargo, mediante un riguroso análisis documentado (SENASA, ENAV, Fichas Técnicas), la empresa identifica y respalda un bloque concreto y medible de insumos aptos para la agricultura orgánica. 
+          </p>
+          <p className="text-gray-300 leading-relaxed mt-4 relative z-10 text-justify">
+            Este bloque computable asciende a <strong>$295.022.267,30</strong>, representando un <strong>12,42%</strong> del balance actualizado, cumpliendo satisfactoriamente con la observación de elegibilidad planteada por Sistema B.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  );
+}
